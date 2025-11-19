@@ -7,3 +7,4 @@
  - [textlink](iamodb)
  - [tesselation](tesselation)
  - [lsystemexamples](lsystemexamples)
+ - [binary](binary)
