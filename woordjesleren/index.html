@@ -1,4 +1,8 @@
-  
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8">
+  <title>Woordjes leren</title>
+</head>
 <style>
   body {
     background-color:#ffebf8;
@@ -7,9 +11,84 @@
     margin: 10px 100px 100px 100px;
   }
 
+  .image {
+    opacity: 0.8;
+    width: 28%;
+    aspect-ratio : 1 / 1;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center center;
+    background-color: transparent;
+    display: inline-block;
+    margin: 10px;
+
+    &:hover {
+      opacity: 1;
+    }
+}
+
+.radio-img {
+    > input { 
+        display:none;
+    }
+    > .image{
+  cursor:pointer;
+      border: 2px solid black;
+
+}
+    > input:checked + .image{ 
+  border:2px solid orange;
+}
+    
+}
+
 </style>
 <body>
 
+
+
 <h1>Woordjes leren</h1>
+
+<div style="font-size: 128px;" id="thewoord"></div>
+<br>
+<button type="button" onclick="leesvoorperletter()">Lees voor</button>
+
+<br>
+
+<div>
+  <label class="radio-img">
+    <input type="radio" name="layout" id="inputA" value="A" />
+    <div class="image" id="imgA" style="background-image: none"></div>
+  </label>
+
+  <label class="radio-img">
+    <input type="radio" name="layout" id="inputB" value="B" />
+    <div class="image" id="imgB" style="background-image: none"></div>
+  </label>
+
+  <label class="radio-img">
+    <input type="radio" name="layout" id="inputC" value="C" />
+    <div class="image" id="imgC" style="background-image: none"></div>
+  </label>
+</div>
+<br>
+
+<div style="font-size: 128px;" id="goedfout"></div>
+
+<button type="button" onclick="antwoord()">Antwoord!</button>
+
+
+<br>
+<br>
+<br>
+
+
+<button type="button" onclick="nieuwwoord()">Nieuw woord</button>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js"></script>
+<script src="./script.js"></script>
+
+
 
 </body>
