@@ -32,14 +32,14 @@
         display:none;
     }
     > .image{
-  cursor:pointer;
+      cursor:pointer;
       border: 2px solid black;
-
-}
+      background-color: transparent;
+    }
     > input:checked + .image{ 
-  border:2px solid orange;
-}
-    
+      border:2px solid orange;
+      background-color: #ffa9e1;
+    }
 }
 
 </style>
@@ -47,7 +47,11 @@
 
 
 
-<h1>Woordjes leren</h1>
+<!-- <h1>Woordjes leren</h1> -->
+ 
+<button type="button" onclick="nieuwwoord()">Nieuw woord</button>
+
+
 
 <div style="font-size: 128px;" id="thewoord"></div>
 <br>
@@ -78,12 +82,7 @@
 <button type="button" onclick="antwoord()">Antwoord!</button>
 
 
-<br>
-<br>
-<br>
 
-
-<button type="button" onclick="nieuwwoord()">Nieuw woord</button>
 
 
 <script src="https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js"></script>
