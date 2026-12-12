@@ -21,6 +21,7 @@
     background-color: transparent;
     display: inline-block;
     margin: auto 0.5% ;
+    max-height: 20vh;
 
     &:hover {
       opacity: 1;
@@ -35,6 +36,7 @@
       cursor:pointer;
       border: 2px solid black;
       background-color: transparent;
+      max-height: 20vh;
     }
     > input:checked + .image{ 
       border:2px solid rgb(255, 255, 255);
@@ -42,6 +44,12 @@
     }
 }
 
+.button-img {
+  max-height: 20vh;
+}
+.button {
+  max-height: 20vh;
+}
 </style>
 <body>
 
@@ -49,7 +57,7 @@
 
 <!-- <h1>Woordjes leren</h1> -->
  
-<button type="button" width="93%" onclick="nieuwwoord()"><img src="img/biggreenplus.png" width="25%" alt="Nieuw woord" /><br>Nieuw woord</button>
+<button type="button" class="butbut" width="93%" onclick="nieuwwoord()"><img class="button-img" src="img/biggreenplus.png" width="25%" alt="Nieuw woord" /><br>Nieuw woord</button>
 
 <br><br>
 
@@ -57,7 +65,7 @@
 
 <br><br>
 
-<button type="button" width="25%" onclick="leesvoorperletter()"><img src="img/sound.png" width="25%" alt="Nieuw woord" /><br>Lees voor</button>
+<button type="button" class="butbut" width="25%" onclick="leesvoorperletter()"><img class="button-img" src="img/sound.png" width="25%" alt="Nieuw woord" /><br>Lees voor</button>
 
 <br><br>
 
@@ -79,9 +87,12 @@
 </div>
 <br>
 
+<button type="button" class="butbut" onclick="antwoord()"><img class="button-img" src="img/chrosscheck.png" width="25%" alt="Nieuw woord" /><br>Antwoord!</button>
+
+<br>
+
 <div style="font-size: 128px;" id="goedfout"></div>
 
-<button type="button" onclick="antwoord()"><img src="img/chrosscheck.png" width="25%" alt="Nieuw woord" /><br>Antwoord!</button>
 
 
 
@@ -101,11 +112,14 @@
 
 <br><br>
 
+
+<h1>Instellingen</h1>
+
 <a href="levels.html">Uitleg over de levels</a><br>
 
 Gebruik level
     <select name="lowerlevel" id="lowerlevel" onchange="lowerlevelchange()">
-        <option value="1">1</option>
+        <option selected value="1">1</option>
         <option value="2">2</option>
         <option value="3">3</option>
         <option value="4">4</option>
@@ -114,19 +128,23 @@ Gebruik level
         <option value="7">7</option>
         <option value="8">8</option>
     </select>
-tot
+t/m
     <select name="upperlevel" id="upperlevel" onchange="upperlevelchange()">
         <option value="1">1</option>
         <option value="2">2</option>
-        <option value="3">3</option>
+        <option selected value="3">3</option>
         <option value="4">4</option>
         <option value="5">5</option>
         <option value="6">6</option>
         <option value="7">7</option>
         <option value="8">8</option>
     </select>
-        <div id="text"></div>
-        <div id="text2"></div>
-        
-
+<br>
+Stem: <select name="stem" id="stem" onchange="stemchange()">
+        <option selected value="v1">v1 (Vrouw 1)</option>
+        <option value="m1">m1 (Man 1, werkt niet)</option>
+        <option value="g1">g1 (Google 1, vrouw)</option>
+        <option value="nvd">nvd (N v D, werkt niet)</option>
+    </select>       
+<div id="text"> </div>
 </body>

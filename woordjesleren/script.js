@@ -1,8 +1,10 @@
 let db = null;
 let woord = null;
 let correctanswer = null;
-let stem = "v1"
+let stem = "g1"
 let voorlezen = false;
+let lowerlevel = 1;
+let upperlevel = 3;
 
 const sqlPromise = initSqlJs({
       locateFile: (file) => `https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/${file}`
@@ -32,15 +34,37 @@ async function startup() {
         console.error(err);
     }
 
+    lowerlevelchange();
+    upperlevelchange();
+    stemchange();
+
   await nieuwwoord();
 }
 
 function lowerlevelchange () {
-        document.querySelector("#text").innerHTML = "You selected " + document.getElementById("lowerlevel").value + "!";
+  val = document.getElementById("lowerlevel").value;
+  if (val > upperlevel) {
+    document.getElementById("lowerlevel").value = lowerlevel;
+  } else {
+    lowerlevel = val;
+  }
+  // document.querySelector("#text").innerHTML = "You selected " + lowerlevel + "!";
 };
 function upperlevelchange () {
-        document.querySelector("#text2").innerHTML = "You selected " + document.getElementById("upperlevel").value + "!";
-};
+  val = document.getElementById("upperlevel").value;
+  if (val < lowerlevel) {
+    document.getElementById("upperlevel").value = upperlevel;
+  } else {
+    upperlevel = val;
+  }
+  // document.querySelector("#text").innerHTML = "You selected " + upperlevel + "!";
+}
+
+function stemchange (){
+  stem = document.getElementById("stem").value;
+  console.log(stem);
+  // document.querySelector("#text").innerHTML = "You selected " + stem + "!";
+}
 
 function playAudio(audio){
     return new Promise(res=>{
@@ -63,16 +87,32 @@ async function leesvoorperletter() {
     if (!voorlezen) {
       voorlezen = true;
       const randomWoord = woord[1];
+      let stressed = woord[1];
+      thewoord = document.getElementById("thewoord");
 
       for (let i = 0; i < randomWoord.length; i++) {
           const letter = randomWoord.charAt(i);
           klank = db.exec(`SELECT * FROM klanken WHERE klank='${letter}'`)[0].values[0];
+          console.log(klank);
           audiopath = db.exec(`SELECT * FROM klankpaths WHERE klankref=${klank[0]} AND stem='${stem}'`)[0].values[0][1];
-          // console.log(audiopath);
+          console.log(audiopath);
           const audio = new Audio(`./${audiopath}`);
+
+          stressed = ""
+          for (let j=0; j<randomWoord.length;j++ ){
+            if (i==j){
+              stressed = stressed + "<strong>"+randomWoord.charAt(j)+"</strong>";
+            } else {
+              stressed = stressed + randomWoord.charAt(j);
+            }
+          }
+          // console.log(stressed);
+          thewoord.innerHTML = stressed;
+
           await playAudio(audio);
-          sleep(800)
+          sleep(800);
       }
+      thewoord.innerHTML = randomWoord;
       voorlezen = false;
     }
 
@@ -88,6 +128,8 @@ async function antwoord() {
 
     // Check if the selected option is correct
     if (selectedOption.value === String.fromCharCode(64 + correctanswer)) {
+      if (!voorlezen) {
+        voorlezen = true;
         goedfout.innerHTML = "<img src='./img/wdp.jpg' alt='Goed'> Goed zo!";
         audiopath = db.exec(`SELECT * FROM uitspraak WHERE woordref=${woord[0]} AND stem='${stem}'`);
         if (audiopath.length > 0) {
@@ -104,6 +146,11 @@ async function antwoord() {
         console.log(audiopath);
         const audio = new Audio(`./${audiopath}`);
         await playAudio(audio);
+        const audiojippie = new Audio(`./audio/jippie.mp3`);
+        await playAudio(audiojippie);
+        
+        voorlezen = false;
+      }
     } else {
         goedfout.innerHTML = "<img style='width: 100px; height: auto;' src='./img/opnieuw.png' alt='Fout'> Probeer opnieuw!";
     }
@@ -123,7 +170,7 @@ async function gennewwoord() {
       let check = false;
       let plaatje = null;
       while (!check) {
-        woord = db.exec("SELECT * FROM woorden ORDER BY RANDOM() LIMIT 1")[0].values[0];
+        woord = db.exec( "SELECT * FROM woorden WHERE level BETWEEN ? AND ? ORDER BY RANDOM() LIMIT 1",  [lowerlevel, upperlevel])[0].values[0];
         console.log(woord);
         
         plaatje = db.exec(`SELECT * FROM plaatjes WHERE woordref=${woord[0]} ORDER BY RANDOM() LIMIT 1`)[0].values[0];
@@ -177,7 +224,7 @@ async function nieuwwoord() {
           document.getElementById("imgC").style.backgroundImage = `url('./${plaatje[1]}')`;
         }
 
-        thewoord.textContent = randomWoord ?? "Oeps";
+        document.getElementById("thewoord").textContent = randomWoord ?? "Oeps";
 
 
 
