@@ -75,7 +75,7 @@ function playAudio(audio){
 
 function sleep(milliseconds) {
   var start = new Date().getTime();
-  for (var i = 0; i < 1e7; i++) {
+  for (var i = 0; i < 1e99; i++) {
     if ((new Date().getTime() - start) > milliseconds){
       break;
     }
@@ -110,7 +110,7 @@ async function leesvoorperletter() {
           thewoord.innerHTML = stressed;
 
           await playAudio(audio);
-          sleep(800);
+          sleep(1);
       }
       thewoord.innerHTML = randomWoord;
       voorlezen = false;
