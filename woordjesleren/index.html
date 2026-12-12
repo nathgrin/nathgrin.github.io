@@ -13,14 +13,14 @@
 
   .image {
     opacity: 0.8;
-    width: 28%;
+    width: 30%;
     aspect-ratio : 1 / 1;
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center center;
     background-color: transparent;
     display: inline-block;
-    margin: 10px;
+    margin: auto 0.5% ;
 
     &:hover {
       opacity: 1;
@@ -37,7 +37,7 @@
       background-color: transparent;
     }
     > input:checked + .image{ 
-      border:2px solid orange;
+      border:2px solid rgb(255, 255, 255);
       background-color: #ffa9e1;
     }
 }
@@ -49,15 +49,17 @@
 
 <!-- <h1>Woordjes leren</h1> -->
  
-<button type="button" onclick="nieuwwoord()">Nieuw woord</button>
+<button type="button" width="93%" onclick="nieuwwoord()"><img src="img/biggreenplus.png" width="25%" alt="Nieuw woord" /><br>Nieuw woord</button>
 
 
 
 <div style="font-size: 128px;" id="thewoord"></div>
-<br>
-<button type="button" onclick="leesvoorperletter()">Lees voor</button>
 
 <br>
+
+<button type="button" width="25%" onclick="leesvoorperletter()"><img src="img/sound.png" width="25%" alt="Nieuw woord" /><br>Lees voor</button>
+
+<br><br>
 
 <div>
   <label class="radio-img">
@@ -79,7 +81,7 @@
 
 <div style="font-size: 128px;" id="goedfout"></div>
 
-<button type="button" onclick="antwoord()">Antwoord!</button>
+<button type="button" onclick="antwoord()"><img src="img/chrosscheck.png" width="25%" alt="Nieuw woord" /><br>Antwoord!</button>
 
 
 
