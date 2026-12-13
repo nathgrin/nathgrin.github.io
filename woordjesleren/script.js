@@ -151,6 +151,7 @@ async function antwoord() {
         // console.log(audiopath);
         const audio = new Audio(`./${audiopath}`);
         await playAudio(audio);
+        await(sleep(100));
         const audiojippie = new Audio('audio/correct/'+getRandomCorrectSound());
         await playAudio(audiojippie);
         
