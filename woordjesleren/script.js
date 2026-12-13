@@ -6,6 +6,8 @@ let voorlezen = false;
 let lowerlevel = 1;
 let upperlevel = 3;
 
+const correctsounds = ["applause.mp3","applause2.mp3","applausecheer.mp3","jippie.mp3","letsgo.mp3","popwow.mp3","retro_arcade_lvlup.mp3","wee.mp3","wee2.mp3","wee3.mp3","whoo.mp3","woohoo.mp3","wow.mp3","wow2.mp3","ya.mp3","yay.mp3","yeehaw.mp3"]
+
 const sqlPromise = initSqlJs({
       locateFile: (file) => `https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/${file}`
     });
@@ -113,6 +115,11 @@ async function leesvoorperletter() {
 
 };
 
+
+function getRandomCorrectSound() {
+  return correctsounds[Math.floor(Math.random() * correctsounds.length)];
+}
+
 async function antwoord() {
     // Get the selected radio button
     const selectedOption = document.querySelector('input[name="layout"]:checked');
@@ -134,17 +141,17 @@ async function antwoord() {
             audiopath = audiopath[0].values[Math.floor(Math.random() * audiopath[0].values.length)][1];
             if (!await fileExists(`./${audiopath}`)) {
                 console.error(`Audio file ${audiopath} does not exist for the selected word ${woord[1]} and stem ${stem}.`);
-                audiopath = 'audio/jippie.mp3';
+                audiopath = 'audio/correct/'+getRandomCorrectSound();
             }
         }
         else {
-            audiopath = 'audio/jippie.mp3';
+            audiopath = 'audio/correct/'+getRandomCorrectSound();
             console.error(`No audio found for the selected word ${woord[1]} and stem ${stem}.`);
         }
         // console.log(audiopath);
         const audio = new Audio(`./${audiopath}`);
         await playAudio(audio);
-        const audiojippie = new Audio(`./audio/jippie.mp3`);
+        const audiojippie = new Audio('audio/correct/'+getRandomCorrectSound());
         await playAudio(audiojippie);
         
         voorlezen = false;
