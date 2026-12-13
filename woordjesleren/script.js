@@ -132,7 +132,7 @@ async function antwoord() {
     if (selectedOption.value === String.fromCharCode(64 + correctanswer)) { // Correct
       if (!voorlezen) {
         voorlezen = true;
-        let img_path = "'./img/wdp.jpg'";
+        let img_path = "'./img/wdp.jpeg'";
         goedfout.innerHTML = "<img class='img-goedfout' src=" +img_path+ "alt='Goed'> <span>Goed</span><br><span>zo!</span>";
         
         
