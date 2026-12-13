@@ -73,13 +73,8 @@ function playAudio(audio){
     })
 }
 
-function sleep(milliseconds) {
-  var start = new Date().getTime();
-  for (var i = 0; i < 1e99; i++) {
-    if ((new Date().getTime() - start) > milliseconds){
-      break;
-    }
-  }
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 async function leesvoorperletter() {
@@ -95,7 +90,7 @@ async function leesvoorperletter() {
           klank = db.exec(`SELECT * FROM klanken WHERE klank='${letter}'`)[0].values[0];
           console.log(klank);
           audiopath = db.exec(`SELECT * FROM klankpaths WHERE klankref=${klank[0]} AND stem='${stem}'`)[0].values[0][1];
-          console.log(audiopath);
+          // console.log(audiopath);
           const audio = new Audio(`./${audiopath}`);
 
           stressed = ""
@@ -110,7 +105,7 @@ async function leesvoorperletter() {
           thewoord.innerHTML = stressed;
 
           await playAudio(audio);
-          sleep(1);
+          await sleep(300);
       }
       thewoord.innerHTML = randomWoord;
       voorlezen = false;
@@ -127,10 +122,13 @@ async function antwoord() {
     }
 
     // Check if the selected option is correct
-    if (selectedOption.value === String.fromCharCode(64 + correctanswer)) {
+    if (selectedOption.value === String.fromCharCode(64 + correctanswer)) { // Correct
       if (!voorlezen) {
         voorlezen = true;
-        goedfout.innerHTML = "<img src='./img/wdp.jpg' alt='Goed'> Goed zo!";
+        let img_path = "'./img/wdp.jpg'";
+        goedfout.innerHTML = "<img class='img-goedfout' src=" +img_path+ "alt='Goed'> <span>Goed</span><br><span>zo!</span>";
+        
+        
         audiopath = db.exec(`SELECT * FROM uitspraak WHERE woordref=${woord[0]} AND stem='${stem}'`);
         if (audiopath.length > 0) {
             audiopath = audiopath[0].values[Math.floor(Math.random() * audiopath[0].values.length)][1];
@@ -143,7 +141,7 @@ async function antwoord() {
             audiopath = 'audio/jippie.mp3';
             console.error(`No audio found for the selected word ${woord[1]} and stem ${stem}.`);
         }
-        console.log(audiopath);
+        // console.log(audiopath);
         const audio = new Audio(`./${audiopath}`);
         await playAudio(audio);
         const audiojippie = new Audio(`./audio/jippie.mp3`);
@@ -151,8 +149,9 @@ async function antwoord() {
         
         voorlezen = false;
       }
-    } else {
-        goedfout.innerHTML = "<img style='width: 100px; height: auto;' src='./img/opnieuw.png' alt='Fout'> Probeer opnieuw!";
+    } else { // Incorrect
+        let img_path = "'./img/hmm.png'";
+        goedfout.innerHTML = "<img class='img-goedfout' src=" +img_path+ "alt='Fout'> <span>Probeer</span><br><span>opnieuw!</span>";
     }
 
 };

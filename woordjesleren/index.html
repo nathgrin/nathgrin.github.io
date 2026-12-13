@@ -8,12 +8,13 @@
     background-color:#ffebf8;
     font-family: "Lucida Console", "Courier New", monospace;
 
-    margin: 10px 100px 100px 100px;
+    margin: 10px 10px 10px 10px;
   }
 
-  .image {
+  .radio-img-image {
     opacity: 0.8;
-    width: 30%;
+    width: 28vw;
+
     aspect-ratio : 1 / 1;
     background-repeat: no-repeat;
     background-size: contain;
@@ -32,24 +33,47 @@
     > input { 
         display:none;
     }
-    > .image{
+    > .radio-img-image{
       cursor:pointer;
       border: 2px solid black;
       background-color: transparent;
       max-height: 20vh;
     }
-    > input:checked + .image{ 
+    > input:checked + .radio-img-image{ 
       border:2px solid rgb(255, 255, 255);
       background-color: #ffa9e1;
     }
 }
 
-.button-img {
-  max-height: 20vh;
+.button-image {
+  max-height: 8vh;
+  width: 80%;
+  height: auto;
+
+  background-image: none;
+  aspect-ratio : 1 / 1;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center center;
+  background-color: transparent;
+  display: inline-block;
+  margin: auto 0.5% ;
 }
 .button {
+  max-height: 10vh;
+  width:30vw;
+  min-width: 30px;
+  max-width: 10vh;
+}
+
+.img-goedfout {
+  float:left;
+  margin: 1rem;
+  /* width: 100px; */
+  height: 100%;
   max-height: 20vh;
 }
+
 </style>
 <body>
 
@@ -57,41 +81,42 @@
 
 <!-- <h1>Woordjes leren</h1> -->
  
-<button type="button" class="butbut" width="93%" onclick="nieuwwoord()"><img class="button-img" src="img/biggreenplus.png" width="25%" alt="Nieuw woord" /><br>Nieuw woord</button>
+<button type="button" class="button" onclick="nieuwwoord()"><div class="button-image" style="background-image: url('img/biggreenplus.png');"></div><br>Nieuw woord</button>
 
 <br><br>
 
-<div style="font-size: 128px;" id="thewoord"></div>
+<div style="font-size: 10vh;" id="thewoord"></div>
 
-<br><br>
+<!-- <br><br> -->
 
-<button type="button" class="butbut" width="25%" onclick="leesvoorperletter()"><img class="button-img" src="img/sound.png" width="25%" alt="Nieuw woord" /><br>Lees voor</button>
+<button type="button" class="button"onclick="leesvoorperletter()"><div class="button-image" style="background-image: url('img/sound.png');"></div><br>Lees voor</button>
 
 <br><br>
 
 <div>
   <label class="radio-img">
     <input type="radio" name="layout" id="inputA" value="A" />
-    <div class="image" id="imgA" style="background-image: none"></div>
+    <div class="radio-img-image" id="imgA" style="background-image: none"></div>
   </label>
 
   <label class="radio-img">
     <input type="radio" name="layout" id="inputB" value="B" />
-    <div class="image" id="imgB" style="background-image: none"></div>
+    <div class="radio-img-image" id="imgB" style="background-image: none"></div>
   </label>
 
   <label class="radio-img">
     <input type="radio" name="layout" id="inputC" value="C" />
-    <div class="image" id="imgC" style="background-image: none"></div>
+    <div class="radio-img-image" id="imgC" style="background-image: none"></div>
   </label>
 </div>
-<br>
-
-<button type="button" class="butbut" onclick="antwoord()"><img class="button-img" src="img/chrosscheck.png" width="25%" alt="Nieuw woord" /><br>Antwoord!</button>
 
 <br>
 
-<div style="font-size: 128px;" id="goedfout"></div>
+<button type="button" class="button" onclick="antwoord()"><div class="button-image" style="background-image: url('img/crosscheck.png');"></div><br>Antwoord!</button>
+
+<br><br>
+
+<div style="font-size: 10vh;" id="goedfout"></div>
 
 
 
